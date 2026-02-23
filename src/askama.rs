@@ -1,6 +1,7 @@
 use crate::BustDir;
 
 /// This filter takes one argument of type `BustDir`.
+#[askama::filter_fn]
 pub fn bust_dir<T: std::fmt::Display>(
     path: T,
     _: &dyn askama::Values,
