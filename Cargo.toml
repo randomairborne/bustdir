@@ -19,5 +19,5 @@ get_or_random = ["dep:rand"]
 askama = { version = "0.15", features = ["derive"], default-features = false, optional = true }
 tera = { version = "1", default-features = false, optional = true }
 blake3 = { version = "1", features = ["neon"] }
-rand = { version = "0.8", optional = true }
+rand = { version = "0.9", optional = true }
 ahash = "0.8"
