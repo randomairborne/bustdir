@@ -8,7 +8,7 @@ use std::{fmt::Formatter, path::Path};
 use ahash::AHashMap;
 use blake3::Hash;
 #[cfg(feature = "get_or_random")]
-use rand::RngCore;
+use rand::Rng;
 
 type DirMap = AHashMap<String, Hash>;
 
@@ -38,7 +38,7 @@ impl BustDir {
     pub fn get_or_random(&self, path: &str) -> Hash {
         fn rand_hash() -> Hash {
             let mut bytes = [0; 32];
-            rand::thread_rng().fill_bytes(&mut bytes);
+            rand::rng().fill_bytes(&mut bytes);
             Hash::from_bytes(bytes)
         }
         self.get(path).unwrap_or_else(rand_hash)
